@@ -536,6 +536,32 @@
 .value-card h3{font-size:.9rem;font-weight:500;margin:.35rem 0 .4rem;}
 .value-card p{font-size:.75rem!important;line-height:1.55!important;color:var(--ink-soft);margin:0!important;}
 @media(max-width:720px){.value-grid{grid-template-columns:1fr;gap:.65rem;margin:1.8rem 0 2rem}.value-card{padding:1rem 1.1rem}.value-card h3{font-size:.9rem}.value-card p{font-size:.76rem!important}}
+
+/* Timeline spacing refinement — clearer distance between marker and text */
+.tl-item {
+  grid-template-columns: 100px 1fr;
+  gap: 2.25rem;
+}
+.tl-year::after {
+  right: -2.35rem;
+}
+@media (max-width: 720px) {
+  .tl-item {
+    gap: 1.5rem;
+  }
+  .tl-year::after {
+    right: -1.35rem;
+  }
+}
+@media (max-width: 390px) {
+  .tl-item {
+    grid-template-columns: 62px 1fr !important;
+    gap: 1.5rem;
+  }
+  .tl-year::after {
+    right: -1rem !important;
+  }
+}
 </style>
 </head>
 <body>
