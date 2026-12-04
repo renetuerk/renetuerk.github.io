@@ -513,6 +513,21 @@
   .project-footer{align-items:center;}
   .project-details-toggle{min-height:44px;}
 }
+
+/* CV refinement — reduce repetition and improve hierarchy */
+.tl-summary{font-size:.84rem;color:var(--ink-mid);line-height:1.6;margin:.15rem 0 .65rem;max-width:520px;}
+.tl-focus{display:inline-block;font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);line-height:1.5;}
+.education-stack{display:flex;flex-direction:column;gap:1rem;}
+.education-card{background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:1.5rem 1.6rem;}
+.education-year{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);}
+.education-card h3{font-size:1.08rem;font-weight:500;margin:.45rem 0 .15rem;}
+.education-card p{font-size:.82rem;color:var(--ink-soft);margin-bottom:.8rem;}
+.education-focus{font-size:.72rem;color:var(--ink-mid);line-height:1.5;}
+@media(max-width:720px){
+ .tl-summary{font-size:.8rem;line-height:1.55;}
+ .tl-focus{font-size:.62rem;}
+ .education-card{padding:1.25rem 1.3rem;}
+}
 </style>
 </head>
 <body>
@@ -652,11 +667,8 @@
             <div class="tl-body">
               <p class="tl-role">Koordinator für digitale Applikationen</p>
               <p class="tl-company">Swiss Securitas Group</p>
-              <ul class="tl-points">
-                <li>Fachliche Führung firmenübergreifender Teams</li>
-                <li>Koordination der Gruppenstrategie</li>
-                <li>Leitung gruppenweiter strategischer Initiativen</li>
-              </ul>
+              <p class="tl-summary">Gruppenweite Koordination digitaler Applikationen und strategischer Initiativen.</p>
+              <span class="tl-focus">Fokus · Strategie · Governance · digitale Produkte</span>
             </div>
           </div>
           <div class="tl-item">
@@ -664,13 +676,8 @@
             <div class="tl-body">
               <p class="tl-role">Head of Digital Applications & Innovation Manager</p>
               <p class="tl-company">Schrack Seconet AG</p>
-              <ul class="tl-points">
-                <li>Führung und Entwicklung eines 7-köpfigen Teams</li>
-                <li>Einführung agiler Methoden für SaaS-Produkte</li>
-                <li>Entwicklung und Umsetzung der Digitalstrategie</li>
-                <li>Markteinführung einer Service Plattform, +20 % Effizienz</li>
-                <li>Zusammenarbeit mit internationalen Stakeholdern</li>
-              </ul>
+              <p class="tl-summary">Verantwortung für digitale Produkte, SaaS-Lösungen, Innovation und ein 7-köpfiges Team.</p>
+              <span class="tl-focus">Fokus · Leadership · SaaS · Digitalstrategie · Innovation</span>
             </div>
           </div>
           <div class="tl-item">
@@ -678,12 +685,8 @@
             <div class="tl-body">
               <p class="tl-role">Produkt Manager Brandmeldesysteme</p>
               <p class="tl-company">Schrack Seconet AG</p>
-              <ul class="tl-points">
-                <li>Koordination von Entwicklungsprojekten</li>
-                <li>Life Cycle Management für Brandschutzlösungen</li>
-                <li>Unterstützung des Vertriebs bei technischen Projekten</li>
-                <li>Optimierung von Produktprozessen und Schnittstellen</li>
-              </ul>
+              <p class="tl-summary">Produktverantwortung für Brandmeldesysteme von der Entwicklung bis zum Life Cycle Management.</p>
+              <span class="tl-focus">Fokus · Produktmanagement · Entwicklung · Life Cycle</span>
             </div>
           </div>
           <div class="tl-item">
@@ -691,36 +694,27 @@
             <div class="tl-body">
               <p class="tl-role">Technischer Angestellter</p>
               <p class="tl-company">BECOM</p>
-              <ul class="tl-points">
-                <li>Entwicklung und Implementierung von Testautomatisierungslösungen</li>
-              </ul>
+              <p class="tl-summary">Entwicklung und Implementierung von Lösungen für Testautomatisierung.</p>
+              <span class="tl-focus">Fokus · Entwicklung · Automatisierung · Technik</span>
             </div>
           </div>
         </div>
       </div>
       <div class="reveal reveal-delay-2">
         <p class="cv-col-title">Ausbildung</p>
-        <div class="timeline">
-          <div class="tl-item">
-            <span class="tl-year">2003 –<br>2009</span>
-            <div class="tl-body">
-              <p class="tl-role">Master of Sciences</p>
-              <p class="tl-company">Fachhochschule Wiener Neustadt</p>
-              <ul class="tl-points">
-                <li>Wirtschaftsingenieur und technisches Produktmanagement</li>
-              </ul>
-            </div>
-          </div>
-          <div class="tl-item">
-            <span class="tl-year">1990 –<br>1995</span>
-            <div class="tl-body">
-              <p class="tl-role">Matura</p>
-              <p class="tl-company">HTL Pinkafeld</p>
-              <ul class="tl-points">
-                <li>Schwerpunkt: Steuerungs- und Regelungstechnik</li>
-              </ul>
-            </div>
-          </div>
+        <div class="education-stack">
+          <article class="education-card">
+            <span class="education-year">2003 – 2009</span>
+            <h3>Master of Sciences</h3>
+            <p>Fachhochschule Wiener Neustadt</p>
+            <span class="education-focus">Wirtschaftsingenieurwesen · technisches Produktmanagement</span>
+          </article>
+          <article class="education-card">
+            <span class="education-year">1990 – 1995</span>
+            <h3>Matura</h3>
+            <p>HTL Pinkafeld</p>
+            <span class="education-focus">Steuerungs- und Regelungstechnik</span>
+          </article>
         </div>
       </div>
     </div>
