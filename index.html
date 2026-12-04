@@ -493,6 +493,26 @@
   .tl-item::after { left: 62px !important; }
   .tl-year::after { right: -1rem !important; }
 }
+
+/* Portfolio navigation + project details */
+.nav-links a{display:inline-flex;align-items:center;min-height:44px;}
+.project-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-top:1.4rem;position:relative;z-index:2;}
+.project-details-toggle{border:0;background:transparent;color:#fff;font:inherit;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:.55rem 0;}
+.project-details-toggle span{display:inline-block;margin-left:.25rem;font-size:1rem;transition:transform .2s;}
+.project-details{display:none;margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.14);position:relative;z-index:2;}
+.project-details.open{display:block;}
+.project-details p{font-size:.82rem!important;line-height:1.6!important;margin-bottom:.75rem;}
+.project-details ul{list-style:none;display:flex;flex-direction:column;gap:.35rem;margin:0 0 1rem;padding:0;}
+.project-details li{font-size:.78rem;color:#d0d5dd;line-height:1.5;padding-left:.9rem;position:relative;}
+.project-details li::before{content:'—';position:absolute;left:0;color:#ff8065;}
+.project-link{display:inline-flex;align-items:center;min-height:44px;color:#ffb199;text-decoration:none;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;}
+@media(max-width:720px){
+  nav{justify-content:flex-start!important;}
+  .nav-logo{width:auto!important;}
+  .nav-links{flex:1;min-width:0;justify-content:flex-start!important;}
+  .project-footer{align-items:center;}
+  .project-details-toggle{min-height:44px;}
+}
 </style>
 </head>
 <body>
@@ -713,13 +733,26 @@
       <div class="sec-rule"></div>
     </div>
     <div class="project-grid">
-      <article class="project-card reveal">
+      <article class="project-card project-card-interactive reveal">
         <div>
           <span class="project-kicker">Own Product · SaaS · Health</span>
           <h3>Band Coach</h3>
           <p>Entwicklung einer digitalen Trainingsplattform für bandbasiertes Training mit Fokus auf einfache Nutzung, langfristige Motivation und ein skalierbares SaaS-Geschäftsmodell.</p>
         </div>
-        <span class="project-tag">Product Strategy · UX · AI · PWA</span>
+        <div class="project-footer">
+          <span class="project-tag">Product Strategy · UX · AI · PWA</span>
+          <button class="project-details-toggle" type="button" aria-expanded="false" aria-controls="band-coach-details">Details <span>+</span></button>
+        </div>
+        <div class="project-details" id="band-coach-details">
+          <p><strong>Meine Idee:</strong> Ein einfacher digitaler Trainingsbegleiter für Erwachsene 40+, bei dem Widerstandsbänder das zentrale Trainingsprinzip bilden.</p>
+          <ul>
+            <li>Web-App / PWA mit einfacher Bedienung</li>
+            <li>Trainingspläne, Fortschritt und Smart Coach</li>
+            <li>Eigene Übungen und langfristige Motivation</li>
+            <li>Perspektive: SaaS für Nutzer und Physiotherapie</li>
+          </ul>
+          <a class="project-link" href="https://band-coach.vercel.app/" target="_blank" rel="noopener">Band Coach öffnen →</a>
+        </div>
       </article>
       <article class="project-card reveal reveal-delay-2">
         <div>
@@ -778,6 +811,15 @@
   </footer>
 
   <script>
+    document.querySelectorAll('.project-details-toggle').forEach(button => {
+      button.addEventListener('click', () => {
+        const panel = document.getElementById(button.getAttribute('aria-controls'));
+        const open = panel.classList.toggle('open');
+        button.setAttribute('aria-expanded', open);
+        button.innerHTML = open ? 'Weniger <span>−</span>' : 'Details <span>+</span>';
+      });
+    });
+
     const revealEls = document.querySelectorAll('.reveal');
     revealEls.forEach(el => el.classList.add('animate'));
     const observer = new IntersectionObserver(entries => {
