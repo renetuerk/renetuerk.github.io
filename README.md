@@ -132,6 +132,22 @@ Schwerpunkte:
 - moderne, ruhige Gestaltung
 - klare Verbindung von AI, Innovation und Digital Products
 
+
+## Security
+
+Das Repository enthält bewusst nur eine statische Website. Es gibt keinen Server, keine Datenbank, keine Authentifizierung und keine Secrets im Frontend.
+
+Für die öffentliche Website gelten folgende Schutzmaßnahmen:
+
+- öffentliche persönliche Daten sind auf beruflich relevante Angaben reduziert
+- externe Links mit neuem Tab verwenden `rel="noopener noreferrer"`
+- eigene `404.html` für nicht vorhandene Seiten
+- `SECURITY.md` mit Meldeweg für Sicherheitsprobleme
+- GitHub Actions prüfen HTML, HTTPS-Links, persönliche Daten und typische Secrets bei Änderungen
+- GitHub Pages sollte ausschließlich über HTTPS veröffentlicht werden
+
+Sicherheitsrelevante Zugangsdaten, API-Keys oder Tokens dürfen niemals in diesem Repository gespeichert werden.
+
 ## Lizenz
 
 Persönliches Portfolio von René Türk.
