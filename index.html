@@ -294,6 +294,52 @@
       .contact-big { grid-template-columns: 1fr; gap: 3rem; }
       footer { flex-direction: column; gap: 1rem; }
     }
+  
+    /* 2026 redesign — executive digital product portfolio */
+    :root {
+      --bg:#f4f3ef; --white:#fff; --ink:#101828; --ink-mid:#475467;
+      --ink-soft:#667085; --rule:#dfe3e8; --accent:#ff5a36; --accent-warm:#ffb199;
+      --serif:'Cormorant Garamond', Georgia, serif; --sans:'Outfit', sans-serif;
+    }
+    body{background:var(--bg);}
+    nav{background:rgba(244,243,239,.9);padding:1rem 3rem;}
+    .nav-logo{font-family:var(--sans);font-weight:500;letter-spacing:.02em;}
+    .nav-links a{letter-spacing:.08em;}
+    #hero{max-width:none;padding-left:max(3rem,calc((100vw - 1100px)/2));padding-right:max(3rem,calc((100vw - 1100px)/2));background:linear-gradient(135deg,#101828 0%,#172b4d 62%,#263b5d 100%);color:#fff;position:relative;overflow:hidden;}
+    #hero:after{content:'';position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.12);border-radius:50%;right:-120px;bottom:-150px;box-shadow:0 0 0 70px rgba(255,255,255,.025),0 0 0 140px rgba(255,255,255,.02);}
+    #hero .hero-left,#hero .hero-right{position:relative;z-index:1;}
+    .hero-overline{color:#ffb199;font-weight:500;}
+    .hero-name em{color:#ff8065;}
+    .hero-title{color:#d0d5dd;font-family:var(--sans);font-size:1rem;font-weight:400;}
+    .hero-bio{color:#d0d5dd;}
+    .btn-primary{background:var(--accent);color:#fff;}
+    .btn-primary:hover{background:#ff7658;}
+    .btn-outline{border-color:rgba(255,255,255,.25);color:#fff;}
+    .btn-outline:hover{border-color:#fff;color:#fff;}
+    .hero-right{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.12);}
+    .stat-card{background:rgba(255,255,255,.96);}
+    .stat-card.accent-card{background:#fff;color:var(--ink);}
+    .accent-card .stat-number{color:var(--accent);}
+    .stat-label{color:var(--ink-soft);}
+    .accent-card .stat-label{color:var(--ink-soft);}
+    .sec-title{font-family:var(--sans);font-size:2.1rem;font-weight:500;letter-spacing:-.03em;}
+    .sec-num{font-family:var(--sans);font-style:normal;font-weight:600;}
+    .skill-pill{border-radius:999px;padding:.4rem .9rem;}
+    .sidebar-card,.contact-card{border-radius:12px;}
+    .tl-role{font-size:1.05rem;}
+    .tl-company{font-weight:400;}
+    #projects{border-top:1px solid var(--rule);}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;}
+    .project-card{background:var(--ink);color:#fff;border-radius:16px;padding:2rem;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+    .project-card:after{content:'';position:absolute;width:180px;height:180px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-60px;top:-60px;}
+    .project-kicker{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#ffb199;font-weight:500;}
+    .project-card h3{font-family:var(--serif);font-size:2.1rem;font-weight:400;margin:.6rem 0;}
+    .project-card p{color:#d0d5dd;font-size:.88rem;line-height:1.7;max-width:460px;}
+    .project-tag{font-size:.7rem;letter-spacing:.08em;color:#98a2b3;text-transform:uppercase;}
+    #contact{background:#fff;max-width:none;padding-left:max(3rem,calc((100vw - 1100px)/2));padding-right:max(3rem,calc((100vw - 1100px)/2));}
+    footer{max-width:none;padding-left:max(3rem,calc((100vw - 1100px)/2));padding-right:max(3rem,calc((100vw - 1100px)/2));background:#fff;}
+    @media(max-width:820px){#hero{padding-left:1.5rem;padding-right:1.5rem}.project-grid{grid-template-columns:1fr}#contact{padding-left:1.5rem;padding-right:1.5rem}footer{padding-left:1.5rem;padding-right:1.5rem}}
+
   </style>
 </head>
 <body>
@@ -303,6 +349,7 @@
     <ul class="nav-links">
       <li><a href="#about">Profil</a></li>
       <li><a href="#cv">Erfahrung</a></li>
+      <li><a href="#projects">Projekte</a></li>
       <li><a href="#contact">Kontakt</a></li>
     </ul>
   </nav>
@@ -337,7 +384,7 @@
       </div>
       <div class="stat-card">
         <span class="stat-number">2</span>
-        <span class="stat-label">Aktuelle Führungsrollen</span>
+        <span class="stat-label">Führungs- & Produktrollen</span>
       </div>
     </div>
   </section>
@@ -351,7 +398,7 @@
     <div class="about-grid">
       <div class="about-text reveal">
         <p>Mit über zwei Jahrzehnten Erfahrung in der Technologie- und Produktentwicklung bringe ich strategisches Denken mit operativer Umsetzungsstärke zusammen. Mein Schwerpunkt liegt auf der <strong>Entwicklung digitaler SaaS-Produkte</strong>, der Führung cross-funktionaler Teams und der Gestaltung nachhaltiger Digitalstrategien.</p>
-        <p>Als <strong>Head of Digital Applications</strong> bei Schrack Seconet AG verantworte ich seit 2018 die strategische Ausrichtung digitaler Applikationen — von der Ideenentwicklung bis zur erfolgreichen Markteinführung. Parallel koordiniere ich als <strong>Koordinator für digitale Applikationen</strong> bei der Swiss Securitas Group gruppenweite Initiativen und Strategieprozesse.</p>
+        <p>Als <strong><strong>Head of Digital Applications & Innovation Manager</strong> bei Schrack Seconet AG verantworte ich seit 2018 die strategische Weiterentwicklung digitaler Applikationen, SaaS-Produkte und Innovationsinitiativen — von der Idee über Produktstrategie und Umsetzung bis zur Markteinführung. Parallel koordiniere ich als <strong>Koordinator für digitale Applikationen</strong> bei der Swiss Securitas Group gruppenweite Initiativen und Strategieprozesse.</p>
         <p>Mein Fundament ist ein <strong>Master of Sciences in Wirtschaftsingenieurwesen</strong> und technischem Produktmanagement — verbunden mit tiefer Praxiserfahrung in agilen Methoden wie SAFe und Design Thinking.</p>
         <div class="skills-block">
           <div class="skill-group">
@@ -442,7 +489,7 @@
           <div class="tl-item">
             <span class="tl-year">2018 –<br>heute</span>
             <div class="tl-body">
-              <p class="tl-role">Head of Digital Applications</p>
+              <p class="tl-role">Head of Digital Applications & Innovation Manager</p>
               <p class="tl-company">Schrack Seconet AG</p>
               <ul class="tl-points">
                 <li>Führung und Entwicklung eines 7-köpfigen Teams</li>
@@ -506,9 +553,35 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="projects">
     <div class="sec-header reveal">
       <span class="sec-num">03</span>
+      <h2 class="sec-title">Ausgewählte Projekte</h2>
+      <div class="sec-rule"></div>
+    </div>
+    <div class="project-grid">
+      <article class="project-card reveal">
+        <div>
+          <span class="project-kicker">Own Product · SaaS · Health</span>
+          <h3>Band Coach</h3>
+          <p>Entwicklung einer digitalen Trainingsplattform für bandbasiertes Training mit Fokus auf einfache Nutzung, langfristige Motivation und ein skalierbares SaaS-Geschäftsmodell.</p>
+        </div>
+        <span class="project-tag">Product Strategy · UX · AI · PWA</span>
+      </article>
+      <article class="project-card reveal reveal-delay-2">
+        <div>
+          <span class="project-kicker">Innovation · AI · Strategy</span>
+          <h3>AI Use Case Funnel</h3>
+          <p>Konzept für einen strukturierten Prozess zur Sammlung, Bewertung, Priorisierung und Umsetzung von AI Use Cases – von der ersten Idee bis zur messbaren Wirkung.</p>
+        </div>
+        <span class="project-tag">Innovation Management · AI · Product Thinking</span>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-header reveal">
+      <span class="sec-num">04</span>
       <h2 class="sec-title">Kontakt</h2>
       <div class="sec-rule"></div>
     </div>
@@ -544,7 +617,7 @@
   </section>
 
   <footer>
-    <p class="footer-copy">© 2025 René Türk — Alle Rechte vorbehalten</p>
+    <p class="footer-copy">© 2026 René Türk — Alle Rechte vorbehalten</p>
     <div class="footer-loc">
       <span class="footer-dot"></span>
       Wien, Österreich
