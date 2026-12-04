@@ -1,0 +1,60 @@
+name: Portfolio Quality & Security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Validate static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f index.html
+          test -f README.md
+          if grep -nE 'http://[^/]' index.html README.md; then echo "Unverschlüsselte HTTP-Links gefunden."; exit 1; fi
+          if grep -nE 'AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY-----' index.html README.md; then echo "Möglicher Secret-/Credential-Fund."; exit 1; fi
+          if grep -niE 'Geburtsdatum|Staatsangehörigkeit|Geburtsort|Sozialversicherungsnummer' index.html; then echo "Private persönliche Daten im öffentlichen HTML gefunden."; exit 1; fi
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+          class Parser(HTMLParser):
+              pass
+          html = Path("index.html").read_text(encoding="utf-8")
+          parser = Parser()
+          parser.feed(html)
+          parser.close()
+          for tag in re.findall(r'<a\b[^>]*target=["\']_blank["\'][^>]*>', html, re.I):
+              if not re.search(r'rel=["\'][^"\']*noopener', tag, re.I):
+                  raise SystemExit("External link without noopener: " + tag)
+          print("Static site checks passed.")
+          PY
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Scan tracked files for common secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git grep -nEI 'AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN (RSA|OPENSSH|EC|DSA) PRIVATE KEY-----' -- ':!README.md'; then
+            echo "Mögliche Zugangsdaten gefunden."
+            exit 1
+          fi
+          echo "Secret scan passed."
