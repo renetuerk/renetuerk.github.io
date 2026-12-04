@@ -726,7 +726,7 @@ a.contact-item-value:hover { color: #167d8d; }
           <h4>Kontakt</h4>
           <div class="contact-item">
             <span class="contact-item-label">E-Mail</span>
-            <a href="/cdn-cgi/l/email-protection#3042555e55444555425b70575d51595c1e535f5d" class="contact-item-value"><span class="__cf_email__" data-cfemail="e597808b80919080978ea58288848c89cb868a88">[email&#160;protected]</span></a>
+            <a href="mailto:renetuerk@gmail.com" class="contact-item-value">renetuerk@gmail.com</a>
           </div>
           <div class="contact-item">
             <span class="contact-item-label">Telefon</span>
@@ -734,23 +734,9 @@ a.contact-item-value:hover { color: #167d8d; }
           </div>
           <div class="contact-item">
             <span class="contact-item-label">LinkedIn</span>
-            <a href="https://www.linkedin.com/in/renetuerk/" target="_blank" class="contact-item-value">linkedin.com/in/renetuerk</a>
+            <a href="https://www.linkedin.com/in/renetuerk/" target="_blank" rel="noopener noreferrer" class="contact-item-value">linkedin.com/in/renetuerk</a>
           </div>
         </div>
-        <div class="sidebar-card">
-          <h4>Persönliches</h4>
-          <div class="contact-item">
-            <span class="contact-item-label">Geburtsdatum</span>
-            <span class="contact-item-value">01. Oktober 1975</span>
-          </div>
-          <div class="contact-item">
-            <span class="contact-item-label">Staatsangehörigkeit</span>
-            <span class="contact-item-value">Österreich</span>
-          </div>
-          <div class="contact-item">
-            <span class="contact-item-label">Standort</span>
-            <span class="contact-item-value">Wien, Österreich</span>
-          </div>
         </div>
       </div>
     </div>
@@ -849,7 +835,7 @@ a.contact-item-value:hover { color: #167d8d; }
             <li>Eigene Übungen und langfristige Motivation</li>
             <li>Perspektive: SaaS für Nutzer und Physiotherapie</li>
           </ul>
-          <a class="project-link" href="https://band-coach.vercel.app/" target="_blank" rel="noopener">Band Coach öffnen →</a>
+          <a class="project-link" href="https://band-coach.vercel.app/" target="_blank" rel="noopener noreferrer" rel="noopener noreferrer">Band Coach öffnen →</a>
         </div>
       </article>
       <article class="project-card reveal reveal-delay-2">
@@ -875,7 +861,7 @@ a.contact-item-value:hover { color: #167d8d; }
         <p class="contact-sub">Ich freue mich über den Austausch zu digitalen Produkten, AI, SaaS und Innovation – besonders dort, wo AI Produkte verbessert, Prozesse optimiert oder neue Services für Fire Safety, Health Care und Security ermöglicht.</p>
       </div>
       <div class="contact-cards reveal reveal-delay-2">
-        <a href="/cdn-cgi/l/email-protection#bfcddad1dacbcadacdd4ffd8d2ded6d391dcd0d2" class="contact-card">
+        <a href="mailto:renetuerk@gmail.com" class="contact-card">
           <div class="contact-card-inner">
             <span class="contact-card-label">E-Mail</span>
             <span class="contact-card-value"><span class="__cf_email__" data-cfemail="bcced9d2d9c8c9d9ced7fcdbd1ddd5d092dfd3d1">renetuerk@gmail.com</span></span>
@@ -889,7 +875,7 @@ a.contact-item-value:hover { color: #167d8d; }
           </div>
           <span class="contact-card-arrow">→</span>
         </a>
-        <a href="https://www.linkedin.com/in/renetuerk/" target="_blank" class="contact-card">
+        <a href="https://www.linkedin.com/in/renetuerk/" target="_blank" rel="noopener noreferrer" class="contact-card">
           <div class="contact-card-inner">
             <span class="contact-card-label">LinkedIn</span>
             <span class="contact-card-value">linkedin.com/in/renetuerk</span>
@@ -907,7 +893,6 @@ a.contact-item-value:hover { color: #167d8d; }
       Wien, Österreich
     </div>
   </footer>
-
   <script>
     document.querySelectorAll('.project-details-toggle').forEach(button => {
       button.addEventListener('click', () => {
@@ -917,13 +902,16 @@ a.contact-item-value:hover { color: #167d8d; }
         button.innerHTML = open ? 'Weniger <span>−</span>' : 'Details <span>+</span>';
       });
     });
-
     const revealEls = document.querySelectorAll('.reveal');
     revealEls.forEach(el => el.classList.add('animate'));
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-    }, { threshold: 0.08 });
-    revealEls.forEach(el => observer.observe(el));
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.08 });
+      revealEls.forEach(el => observer.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
   </script>
 </body>
 </html>
