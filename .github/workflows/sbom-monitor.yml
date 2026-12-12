@@ -1,0 +1,132 @@
+name: SBOM Security Monitor
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renetuerk-github-io-sbom
+  cancel-in-progress: false
+
+env:
+  SBOM_INGEST_URL: https://jnmqipyqaofwkabnyrji.supabase.co/functions/v1/sbom-ingest
+  CYCLONEDX_NPM_VERSION: 7.0.1
+
+jobs:
+  sbom:
+    name: Generate and ingest SBOM
+    runs-on: self-hosted
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - name: Generate CycloneDX SBOM
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          if [ -f package.json ]; then
+            npm install --ignore-scripts --include=optional
+            npx --yes "@cyclonedx/cyclonedx-npm@${CYCLONEDX_NPM_VERSION}"               --output-format JSON               --output-file sbom.json               --sv 1.7               --output-reproducible
+          else
+            node > sbom.json <<'NODE'
+            const fs = require("fs");
+            const crypto = require("crypto");
+            const sha = crypto.createHash("sha256")
+              .update(process.env.GITHUB_SHA)
+              .digest("hex");
+
+            const sbom = {
+              bomFormat: "CycloneDX",
+              specVersion: "1.7",
+              serialNumber: "urn:uuid:" + crypto.randomUUID(),
+              version: 1,
+              metadata: {
+                timestamp: new Date().toISOString(),
+                tools: [{
+                  vendor: "CycloneDX",
+                  name: "GitHub Actions SBOM Monitor",
+                  version: "1.0.0"
+                }],
+                component: {
+                  type: "application",
+                  "bom-ref": "renetuerk.github.io",
+                  name: "renetuerk.github.io",
+                  version: process.env.GITHUB_SHA.slice(0, 12),
+                  hashes: [{ alg: "SHA-256", content: sha }]
+                }
+              },
+              components: []
+            };
+
+            fs.writeFileSync(1, JSON.stringify(sbom, null, 2));
+            NODE
+          fi
+
+      - name: Ingest SBOM into Techno
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          node > sbom-payload.json <<'NODE'
+          const fs = require("fs");
+          const sbom = JSON.parse(fs.readFileSync("sbom.json", "utf8"));
+
+          fs.writeFileSync("sbom-payload.json", JSON.stringify({
+            repository: process.env.GITHUB_REPOSITORY,
+            commit_sha: process.env.GITHUB_SHA,
+            ref: process.env.GITHUB_REF,
+            workflow_run_id: Number(process.env.GITHUB_RUN_ID),
+            sbom
+          }));
+          NODE
+
+          curl --fail-with-body --silent --show-error --location             --retry 4 --retry-delay 3 --retry-all-errors             -X POST "$SBOM_INGEST_URL"             -H "Authorization: Bearer $GITHUB_TOKEN"             -H "Content-Type: application/json"             --data-binary @sbom-payload.json             --output sbom-response.json
+
+          node <<'NODE'
+          const fs = require("fs");
+          const r = JSON.parse(fs.readFileSync("sbom-response.json", "utf8"));
+
+          if (!r.ok) {
+            console.error(JSON.stringify(r, null, 2));
+            process.exit(1);
+          }
+
+          console.log(JSON.stringify({
+            components: r.components,
+            vulnerabilities: r.vulnerabilities,
+            status: r.status,
+            scan_status: r.scan_status,
+            commit_sha: r.commit_sha
+          }, null, 2));
+          NODE
+
+      - name: Summary
+        shell: bash
+        run: |
+          {
+            echo "## SBOM Security Monitor"
+            echo ""
+            echo "- Repository: $GITHUB_REPOSITORY"
+            echo "- Commit: $GITHUB_SHA"
+            echo "- SBOM: CycloneDX 1.7"
+            echo "- Runner: self-hosted"
+            echo "- Ingestion: Techno SBOM Control Center"
+            echo "- Existing deployment: unchanged"
+          } >> "$GITHUB_STEP_SUMMARY"
