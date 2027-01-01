@@ -21,7 +21,9 @@ env:
 jobs:
   sbom:
     name: Generate and ingest SBOM
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
     steps:
       - name: Checkout main
         uses: actions/checkout@v7
@@ -40,42 +42,77 @@ jobs:
           set -euo pipefail
 
           if [ -f package.json ]; then
-            npm install --ignore-scripts --include=optional
+            if [ -f package-lock.json ]; then
+              npm ci --ignore-scripts --include=optional
+            else
+              npm install --ignore-scripts --include=optional
+            fi
+
             npx --yes "@cyclonedx/cyclonedx-npm@${CYCLONEDX_NPM_VERSION}"               --output-format JSON               --output-file sbom.json               --sv 1.7               --output-reproducible
           else
             node > sbom.json <<'NODE'
-            const fs = require("fs");
-            const crypto = require("crypto");
-            const sha = crypto.createHash("sha256")
-              .update(process.env.GITHUB_SHA)
-              .digest("hex");
+          const crypto = require("crypto");
+          const sha = crypto.createHash("sha256")
+            .update(process.env.GITHUB_SHA)
+            .digest("hex");
 
-            const sbom = {
-              bomFormat: "CycloneDX",
-              specVersion: "1.7",
-              serialNumber: "urn:uuid:" + crypto.randomUUID(),
-              version: 1,
-              metadata: {
-                timestamp: new Date().toISOString(),
-                tools: [{
-                  vendor: "CycloneDX",
-                  name: "GitHub Actions SBOM Monitor",
-                  version: "1.0.0"
-                }],
-                component: {
-                  type: "application",
-                  "bom-ref": "renetuerk.github.io",
-                  name: "renetuerk.github.io",
-                  version: process.env.GITHUB_SHA.slice(0, 12),
-                  hashes: [{ alg: "SHA-256", content: sha }]
-                }
-              },
-              components: []
-            };
+          const sbom = {
+            bomFormat: "CycloneDX",
+            specVersion: "1.7",
+            serialNumber: "urn:uuid:" + crypto.randomUUID(),
+            version: 1,
+            metadata: {
+              timestamp: new Date().toISOString(),
+              tools: [{
+                vendor: "CycloneDX",
+                name: "GitHub Actions SBOM Monitor",
+                version: "1.0.0"
+              }],
+              component: {
+                type: "application",
+                "bom-ref": "renetuerk.github.io",
+                name: "renetuerk.github.io",
+                version: process.env.GITHUB_SHA.slice(0, 12),
+                hashes: [{ alg: "SHA-256", content: sha }]
+              }
+            },
+            components: []
+          };
 
-            fs.writeFileSync(1, JSON.stringify(sbom, null, 2));
-            NODE
+          process.stdout.write(JSON.stringify(sbom, null, 2));
+          NODE
           fi
+
+      - name: Validate SBOM
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require("fs");
+          const sbom = JSON.parse(fs.readFileSync("sbom.json", "utf8"));
+
+          if (sbom.bomFormat !== "CycloneDX") {
+            throw new Error("SBOM is not CycloneDX");
+          }
+
+          if (sbom.specVersion !== "1.7") {
+            throw new Error(`Unexpected CycloneDX version: ${sbom.specVersion}`);
+          }
+
+          if (!Array.isArray(sbom.components)) {
+            throw new Error("SBOM components must be an array");
+          }
+
+          console.log(`Validated CycloneDX 1.7 SBOM with ${sbom.components.length} components.`);
+          NODE
+
+      - name: Upload SBOM artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.json
+          retention-days: 14
+          if-no-files-found: error
 
       - name: Ingest SBOM into Techno
         env:
@@ -97,7 +134,7 @@ jobs:
           }));
           NODE
 
-          curl --fail-with-body --silent --show-error --location             --retry 4 --retry-delay 3 --retry-all-errors             -X POST "$SBOM_INGEST_URL"             -H "Authorization: Bearer $GITHUB_TOKEN"             -H "Content-Type: application/json"             --data-binary @sbom-payload.json             --output sbom-response.json
+          curl --fail-with-body --silent --show-error --location             --retry 4 --retry-delay 3 --retry-all-errors             --connect-timeout 10 --max-time 60             -X POST "$SBOM_INGEST_URL"             -H "Authorization: Bearer $GITHUB_TOKEN"             -H "Content-Type: application/json"             --data-binary @sbom-payload.json             --output sbom-response.json
 
           node <<'NODE'
           const fs = require("fs");
@@ -126,7 +163,8 @@ jobs:
             echo "- Repository: $GITHUB_REPOSITORY"
             echo "- Commit: $GITHUB_SHA"
             echo "- SBOM: CycloneDX 1.7"
-            echo "- Runner: self-hosted"
+            echo "- Runner: GitHub-hosted Ubuntu"
             echo "- Ingestion: Techno SBOM Control Center"
+            echo "- SBOM artifact: retained for 14 days"
             echo "- Existing deployment: unchanged"
           } >> "$GITHUB_STEP_SUMMARY"
